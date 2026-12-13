@@ -1,0 +1,38 @@
+#!/bin/sh
+# Lançador do ARA 358 — Teoria Algébrica dos Números em PARI/GP.
+# Acha o gp em $GP, em ~/pari (instalação em home) ou no PATH.
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+
+GP_BIN=""
+if [ -n "${GP:-}" ] && [ -x "$GP" ]; then
+  GP_BIN="$GP"
+fi
+if [ -z "$GP_BIN" ]; then
+  HOME_REAL=$(/usr/bin/getent passwd "$(/usr/bin/id -u)" 2>/dev/null | /usr/bin/cut -d: -f6)
+  for h in "${HOME:-}" "$HOME_REAL" "$(CDPATH= cd -- "$DIR/../.." && pwd)"; do
+    [ -n "$h" ] || continue
+    for cand in "$h/pari/gp" "$h/pari/root/usr/bin/gp-2.15" \
+                "$h/pari/root/usr/bin/gp"; do
+      if [ -x "$cand" ]; then GP_BIN="$cand"; break 2; fi
+    done
+  done
+fi
+if [ -z "$GP_BIN" ] && command -v gp >/dev/null 2>&1; then
+  GP_BIN=$(command -v gp)
+fi
+if [ -z "$GP_BIN" ]; then
+  echo "Erro: gp (PARI/GP) não encontrado (procurei \$GP, ~/pari e PATH)." >&2
+  echo "Instale com: sudo apt-get install -y pari-gp" >&2
+  exit 1
+fi
+
+# serve: servidor web mínimo em Python (GP não tem sockets); o cálculo
+# continua todo no núcleo GP, chamado por subprocesso.
+if [ "${1:-}" = "serve" ]; then
+  PORTA=3580
+  if [ "${2:-}" = "--port" ] && [ -n "${3:-}" ]; then PORTA="$3"; fi
+  GP="$GP_BIN" ARA358_RAIZ="$DIR" exec python3 "$DIR/tools/servidor.py" "$PORTA"
+fi
+
+ARA358_RAIZ="$DIR" ARA358_CMD="${1:-}" ARA358_A1="${2:-}" ARA358_A2="${3:-}" \
+  exec "$GP_BIN" -q "$DIR/src/main.gp" </dev/null
