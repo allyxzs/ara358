@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ARA 358 — Teoria Algébrica dos Números</title>
+<style>
+  body { background:#21402f; color:#f2efe4; margin:0;
+         font-family:Georgia, "Times New Roman", serif; }
+  main { max-width:860px; margin:0 auto; padding:34px 30px 60px;
+         border-left:1px solid rgba(232,227,208,.35);
+         border-right:1px solid rgba(232,227,208,.35); }
+  h1 { font-size:34px; font-weight:normal; font-style:italic;
+       letter-spacing:.4px; margin:0 0 2px; transform:rotate(-.3deg); }
+  .sub { color:#cfd8c8; font-style:italic; margin:0 0 6px; }
+  h2 { font-size:21px; font-weight:normal; margin:34px 0 8px;
+       letter-spacing:.3px; }
+  p { line-height:1.55; color:#e6e2d2; }
+  .formula { font-style:italic; }
+  table { border-collapse:collapse; margin:10px 0; font-size:16px; }
+  th, td { padding:5px 16px 5px 4px; text-align:left;
+           border-bottom:1px solid rgba(232,227,208,.28); }
+  th { font-weight:normal; font-style:italic; color:#cfd8c8; }
+  td.n { font-family:"DejaVu Sans Mono", monospace; font-size:15px; }
+  label { font-style:italic; margin-right:6px; }
+  input { background:transparent; color:#f2efe4; border:none;
+          border-bottom:2px solid rgba(232,227,208,.7); width:64px;
+          font-family:"DejaVu Sans Mono", monospace; font-size:17px;
+          text-align:center; padding:2px; }
+  input:focus { outline:none; border-bottom-color:#e9d27a; }
+  button { background:transparent; color:#e9d27a; cursor:pointer;
+           border:1.5px solid #e9d27a; border-radius:3px;
+           font-family:Georgia, serif; font-style:italic;
+           font-size:16px; padding:4px 16px; margin-left:14px;
+           transform:rotate(-.4deg); }
+  button:hover { color:#f2efe4; border-color:#f2efe4; }
+  #resposta { font-size:18px; margin-top:16px; min-height:28px; }
+  #resposta .giz-amarelo { color:#e9d27a; }
+  .nota { color:#9db3a4; font-size:14px; font-style:italic; }
+  img.grafico { width:100%; max-width:760px; display:block; margin:8px auto; }
+  code { font-family:"DejaVu Sans Mono", monospace; font-size:14px;
+         color:#e9d27a; }
+  footer { margin-top:44px; color:#9db3a4; font-size:14px;
+           border-top:1px solid rgba(232,227,208,.28); padding-top:12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ARA 358 — Teoria Algébrica dos Números</h1>
+  <p class="sub">“Inteiros, em corpos maiores.” &nbsp;·&nbsp; em PARI/GP, de allyxzs</p>
+  <svg width="330" height="10" aria-hidden="true">
+    <path d="M2 6 q80 4 165 0 t160 -2" fill="none" stroke="#e8e3d0"
+          stroke-width="2" opacity="0.8"/>
+  </svg>
+
+  <p>Um corpo quadrático <span class="formula">Q(√d)</span> é o que se obtém
+  juntando <span class="formula">√d</span> aos racionais. Dentro dele, um
+  primo comum <span class="formula">p</span> pode continuar primo
+  (<em>inerte</em>), partir-se em dois fatores (<em>decompõe</em>) ou
+  virar um quadrado a menos de unidade (<em>ramifica</em>). Quem decide é
+  o símbolo de Kronecker <span class="formula">(D/p)</span>, com
+  <span class="formula">D</span> o discriminante do corpo. Experimente:</p>
+
+  <h2>Como o primo p se comporta em Q(√d)?</h2>
+  <form id="form-decomp">
+    <label for="d">d =</label><input id="d" value="-5" inputmode="numeric">
+    <label for="p" style="margin-left:18px">p =</label><input id="p" value="3" inputmode="numeric">
+    <button type="submit">conferir no quadro</button>
+  </form>
+  <p id="resposta">Em <span class="formula">Q(√−5)</span>, o 3 decompõe —
+  embora a fatoração de inteiros ali não seja única.</p>
+
+  <h2>Os primeiros primos em Q(i) e em Q(√−5)</h2>
+  <table id="tabela">
+    <tr><th>p</th><th>em Q(i), D = −4</th><th>em Q(√−5), D = −20</th>
+        <th>leitura</th></tr>
+  </table>
+  <p class="nota">A tabela é preenchida consultando a API do próprio agente,
+  primo a primo — nada aqui é texto fixo.</p>
+
+  <h2>A rede dos inteiros de Gauss</h2>
+  <img class="grafico" src="/api/grafico.svg"
+       alt="Rede de inteiros de Gauss com os primos circulados a giz">
+  <p>Em <span class="formula">Q(i)</span> a fatoração é única e os primos
+  de Gauss são exatamente os circulados: normas primas, mais os primos
+  racionais <span class="formula">p ≡ 3 (mod 4)</span> sobre os eixos.
+  Já em <span class="formula">Q(√−5)</span>, de número de classe 2,
+  <span class="formula">6 = 2·3 = (1+√−5)(1−√−5)</span> tem duas
+  fatorações distintas — é o exemplo clássico de falha de fatoração única.</p>
+
+  <h2>Para continuar no terminal</h2>
+  <p><code>./bin/ara358 pell 61</code> — a menor solução de
+  <span class="formula">x² − 61y² = 1</span> tem dez dígitos.<br>
+  <code>./bin/ara358 classe -5</code> — as formas reduzidas de
+  discriminante −20.<br>
+  API: <code>/api/decomposicao?d=-5&amp;p=3</code> ·
+  <code>/api/pell?d=61</code> · <code>/api/classe?d=-5</code></p>
+
+  <footer>Quadro do ARA 358 · servidor local em 127.0.0.1 · o cálculo é
+  todo do núcleo em GP; esta página só pergunta.</footer>
+</main>
+<script>
+const rotulo = {decompoe: "decompõe", inerte: "inerte", ramifica: "ramifica"};
+async function decomposicao(d, p) {
+  const r = await fetch(`/api/decomposicao?d=${d}&p=${p}`);
+  return {ok: r.ok, corpo: await r.json()};
+}
+document.getElementById("form-decomp").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const d = document.getElementById("d").value.trim();
+  const p = document.getElementById("p").value.trim();
+  const saida = document.getElementById("resposta");
+  const {ok, corpo} = await decomposicao(d, p);
+  if (!ok) { saida.textContent = "Não deu: " + corpo.erro + "."; return; }
+  saida.innerHTML = `Em Q(√${corpo.d}), o primo ${corpo.p} ` +
+    `<span class="giz-amarelo">${rotulo[corpo.resultado]}</span> ` +
+    `(D = ${corpo.discriminante}, (D/p) = ${corpo.kronecker}).`;
+});
+(async () => {
+  const tabela = document.getElementById("tabela");
+  const leitura = {2: "2 ramifica nos dois", 3: "3 ≡ 3 (mod 4)",
+    5: "5 = (2+i)(2−i)", 7: "7 ≡ 3 (mod 4)", 11: "11 ≡ 3 (mod 4)",
+    13: "13 = (3+2i)(3−2i)", 17: "17 = (4+i)(4−i)", 19: "19 ≡ 3 (mod 4)"};
+  for (const p of [2, 3, 5, 7, 11, 13, 17, 19]) {
+    const a = (await decomposicao(-1, p)).corpo;
+    const b = (await decomposicao(-5, p)).corpo;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td class="n">${p}</td><td>${rotulo[a.resultado]}</td>` +
+      `<td>${rotulo[b.resultado]}</td><td>${leitura[p]}</td>`;
+    tabela.appendChild(tr);
+  }
+})();
+</script>
+</body>
+</html>
