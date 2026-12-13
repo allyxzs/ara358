@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+  <rect width="360" height="360" rx="18" fill="#21402f"/>
+  <rect x="14" y="14" width="332" height="332" fill="none" stroke="#e8e3d0" stroke-width="1.5" opacity="0.55"/>
+  <text x="180" y="128" fill="#f2efe4" font-family="Georgia, serif" font-style="italic" font-size="74" text-anchor="middle">√−5</text>
+  <path d="M92 150 q44 5 88 1 t88 -3" fill="none" stroke="#e9d27a" stroke-width="3"/>
+  <text x="180" y="196" fill="#cfd8c8" font-family="Georgia, serif" font-size="21" text-anchor="middle">6 = 2·3 = (1+√−5)(1−√−5)</text>
+  <text x="180" y="232" fill="#9db3a4" font-family="Georgia, serif" font-style="italic" font-size="17" text-anchor="middle">número de classe 2</text>
+  <text x="180" y="312" fill="#f2efe4" font-family="Georgia, serif" font-size="36" letter-spacing="2" text-anchor="middle">ARA 358</text>
+</svg>
