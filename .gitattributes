@@ -1,0 +1,2 @@
+# Linguagem principal do repositório: PARI/GP.
+*.gp linguist-detectable=true linguist-language=PARI/GP
